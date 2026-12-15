@@ -38,4 +38,5 @@ build/
 ### Mac OS ###
 .DS_Store
 
-*.db.idea/remote-targets.xml
+*.db
+.idea/remote-targets.xml

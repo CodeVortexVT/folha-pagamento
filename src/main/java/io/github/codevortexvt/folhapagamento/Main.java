@@ -17,6 +17,7 @@ public class Main {
             2 - Listar funcionários
             3 - Aumentar salário
             4 - Total da folha (salários líquidos)
+            5 - Excluir funcionário
             0 - Sair
             """;
 
@@ -68,6 +69,20 @@ public class Main {
         IO.println("\nDados atualizados: " + atualizado);
     }
 
+    private void deletarFuncionario() throws SQLException{
+        int id = lerInt("Id do funcionário: ");
+        IO.println("FUNCIONÁRIO: " + folha.buscar(id));
+        String escolha = IO.readln("Tem certeza que deseja deletar o Funcionário abaixo?(sim/nao)\n".trim());
+        if (escolha.equalsIgnoreCase("sim")){
+            Funcionario excluido = folha.deletarFuncionario(id);
+            IO.println("\nFuncionário " + excluido.getNome() + "excluido");
+        } else if (escolha.equalsIgnoreCase("nao")){
+            IO.println("Operação Cancelada. Retornando ao menu inicial.");
+        } else{
+            IO.println("Opção não válida. Retornando ao menu inicial.");
+        }
+    }
+
     void main(){
         try {
             folha.iniciar();
@@ -88,6 +103,7 @@ public class Main {
                     case 2 -> listar();
                     case 3 -> aumentarSalario();
                     case 4 -> IO.println("Total líquido da folha: R$ %.2f".formatted(folha.totalFolhaLiquida()));
+                    case 5 -> deletarFuncionario();
                     default -> IO.println("Opção inválida.");
                 }
             } catch (FuncionarioNaoEncontradoException | IllegalArgumentException e) {

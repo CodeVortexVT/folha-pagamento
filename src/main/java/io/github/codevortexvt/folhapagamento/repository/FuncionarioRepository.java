@@ -1,6 +1,7 @@
 package io.github.codevortexvt.folhapagamento.repository;
 
 import io.github.codevortexvt.folhapagamento.model.Funcionario;
+import io.github.codevortexvt.folhapagamento.model.FuncionarioNaoEncontradoException;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -58,7 +59,7 @@ public class FuncionarioRepository {
     }
 
     public void atualizar(Funcionario funcionario) throws SQLException {
-        if (funcionario.getId() <=0) {
+        if (funcionario.getId() <= 0) {
             throw new IllegalArgumentException("Este funcionário ainda não foi salvo no banco.");
         }
         String sql = "UPDATE funcionario SET nome = ?, salario_bruto = ?, imposto = ? WHERE id = ?";
@@ -69,6 +70,20 @@ public class FuncionarioRepository {
             ps.setDouble(3, funcionario.getImposto());
             ps.setInt(4, funcionario.getId());
             ps.executeUpdate();
+        }
+    }
+
+    public void deletar(Funcionario funcionario) throws SQLException{
+        if (funcionario.getId() <= 0){
+            throw new IllegalArgumentException("Funcionário não localizado no banco.");
+        }
+        String sql = "DELETE FROM funcionario WHERE id = ?";
+        try (Connection conn = conectar();
+             PreparedStatement ps = conn.prepareStatement(sql)){
+            ps.setInt(1, funcionario.getId());
+            if (ps.executeUpdate() == 0){
+                throw new FuncionarioNaoEncontradoException((funcionario.getId()));
+            }
         }
     }
 

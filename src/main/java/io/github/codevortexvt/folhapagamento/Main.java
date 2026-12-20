@@ -37,7 +37,7 @@ public class Main {
             try {
                 return Double.parseDouble(IO.readln(prompt).trim().replace(",","."));
             } catch (NumberFormatException e) {
-                IO.println("Digíte um número, por exemplo 6000,00.");
+                IO.println("Digite um número, por exemplo 6000,00.");
             }
         }
     }
@@ -78,7 +78,7 @@ public class Main {
 
         while (true) {
             IO.println(MENU);
-            int opcao = lerInt("Opçao: ");
+            int opcao = lerInt("Opção: ");
             if (opcao == 0){
                 break;
             }

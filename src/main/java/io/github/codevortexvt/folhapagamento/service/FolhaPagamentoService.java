@@ -38,7 +38,11 @@ public class FolhaPagamentoService {
         repository.atualizar(funcionario);
         return funcionario;
     }
-
+    public Funcionario deletarFuncionario(int id) throws SQLException{
+        Funcionario funcionario = buscar(id);
+        repository.deletar(funcionario);
+        return funcionario;
+    }
     public double totalFolhaLiquida() throws SQLException{
         double total = 0;
         for (Funcionario funcionario : repository.buscarTodos()){

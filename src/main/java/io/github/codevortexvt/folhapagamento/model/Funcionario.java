@@ -18,8 +18,8 @@ public class Funcionario {
             throw new IllegalArgumentException("Nome não pode ser vazio.");
         } else if (!Double.isFinite(salarioBruto) || salarioBruto < 0){
             throw new IllegalArgumentException("Salário precisa ser um valor positivo.");
-        } else if (!Double.isFinite(imposto) || imposto < 0 || imposto > 0.5){
-            throw new IllegalArgumentException("O valor do imposto precisa ser um percentual positivo e inferior à 50%.");
+        } else if (!Double.isFinite(imposto) || imposto < 0 || imposto > salarioBruto){
+            throw new IllegalArgumentException("O valor do imposto precisa ser um valor positivo e inferior ao valor do salario bruto.");
         }
 
         this.id = id;

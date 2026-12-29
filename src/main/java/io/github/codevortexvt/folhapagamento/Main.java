@@ -72,10 +72,10 @@ public class Main {
     private void deletarFuncionario() throws SQLException{
         int id = lerInt("Id do funcionário: ");
         IO.println("FUNCIONÁRIO: " + folha.buscar(id));
-        String escolha = IO.readln("Tem certeza que deseja deletar o Funcionário abaixo?(sim/nao)\n".trim());
+        String escolha = IO.readln("Tem certeza que deseja deletar o Funcionário acima?(sim/nao)\n").trim();
         if (escolha.equalsIgnoreCase("sim")){
             Funcionario excluido = folha.deletarFuncionario(id);
-            IO.println("\nFuncionário " + excluido.getNome() + "excluido");
+            IO.println("\nFuncionário " + excluido.getNome() + " excluido");
         } else if (escolha.equalsIgnoreCase("nao")){
             IO.println("Operação Cancelada. Retornando ao menu inicial.");
         } else{

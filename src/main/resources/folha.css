@@ -1,0 +1,47 @@
+/* Dark theme for Folha de Pagamento.
+Modena, JavaFX's default theme, works out almost every colour
+from the few variables set on .root
+ */
+
+.root {
+    -fx-base: #2b2d30;
+    -fx-background: #1e1f22;
+    -fx-control-inner-backgrounnd: #26282b;
+    -fx-accent: #3574f0;
+    -fx-focus-color: #3574f0;
+    -fx-faint-focus-color: #3574f022;
+    -fx-font-size: 14px;
+}
+
+.titulo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.formulario {
+    -fx-background-color: #2b2d30;
+    -fx-background-radius: 8;
+}
+
+.rodape {
+    -fx-border-color: #393b40 transparent transparent transparent;
+}
+
+.mensagem {
+    -fx-text-fill: #a9b7c6;
+}
+
+.total {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6fcf97;
+}
+
+.button.perigo {
+    -fx-base: #8c2f39;
+}

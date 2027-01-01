@@ -39,17 +39,19 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Function;
+import java.nio.file.Path;
 
 public class FolhaApp extends Application {
 
     private static final NumberFormat REAIS =
             NumberFormat.getCurrencyInstance(Locale.of("pt", "BR"));
 
-    private final FolhaPagamentoService folha =
-            new FolhaPagamentoService(new FuncionarioRepository("folha.db"));
+    private final FolhaPagamentoService folha = new FolhaPagamentoService(new FuncionarioRepository(
+            Path.of(System.getProperty("user.home"), "folha-pagamento.db").toString()));
 
     private final ObservableList<Funcionario> funcionarios = FXCollections.observableArrayList();
     private final TableView<Funcionario> tabela = new TableView<>(funcionarios);
+
 
     private final TextField campoNome = new TextField();
     private final TextField campoSalario = new TextField();

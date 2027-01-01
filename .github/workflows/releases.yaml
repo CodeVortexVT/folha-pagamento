@@ -1,5 +1,4 @@
 # Builds installers with jpackage on Linux, Windows and macOS, then publishes a GitHub release.
-# Runs when you push a tag that starts with "v", for example: git push origin v1.1.1
 name: Release
 
 on:
@@ -12,8 +11,8 @@ permissions:
 
 env:
   APP_NAME: folha-pagamento
-  MAIN_CLASS: io.github.codevortexvt.folhapagamento.Main
-  JAVA_MODULES: java.base,java.sql
+  MAIN_CLASS: io.github.codevortexvt.folhapagamento.ui.Launcher
+  JAVA_MODULES: java.base,java.sql,java.desktop,jdk.unsupported
 
 jobs:
   build:
@@ -24,10 +23,10 @@ jobs:
           - os: ubuntu-latest
             type: deb
             suffix: linux-amd64
+            extra: --linux-shortcut    # adds the app to the applications menu
           - os: windows-latest
             type: app-image
             suffix: windows-x64
-            extra: --win-console
           - os: macos-latest
             type: dmg
             suffix: macos-arm64
@@ -81,7 +80,8 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           mv dist/*.deb "out/$APP_NAME-$VERSION-${{ matrix.suffix }}.deb"
-          cp "target/jpackage-input/$MAIN_JAR" out/
+          # JavaFX puts native code for the system that built it into the jar, so this jar is Linux-only.
+          cp "target/jpackage-input/$MAIN_JAR" "out/$APP_NAME-$VERSION-linux.jar"
 
       - name: Rename the macOS package
         if: runner.os == 'macOS'
